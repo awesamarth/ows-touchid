@@ -1,0 +1,32 @@
+{
+  "name": "ows-touchid-core",
+  "version": "0.1.2",
+  "type": "module",
+  "main": "dist/keychain.js",
+  "types": "dist/keychain.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/keychain.js",
+      "types": "./dist/keychain.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src/native/ows-keychain.swift",
+    "bin/.gitkeep"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "postinstall": "swiftc src/native/ows-keychain.swift -o bin/ows-keychain -framework Security -framework LocalAuthentication"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "typescript": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin"
+  ]
+}
